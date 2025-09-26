@@ -1,0 +1,195 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/chembg"
+    tools:context=".STPVolumeActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <TextView
+            android:id="@+id/tv_header"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:paddingBottom="8dp"
+            android:text="การคำนวณปริมาตรก๊าซที่ STP"
+            android:textColor="#004D40"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Formula - แก้ไขเพิ่ม dm³ เข้าไปในข้อความสูตร V -->
+        <TextView
+            android:id="@+id/tv_formula"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#E0F7FA"
+            android:gravity="center"
+            android:paddingVertical="12dp"
+            android:text="สูตร: n = V / 22.4 (หน่วย V คือ L หรือ dm³)"
+            android:textSize="18sp"
+            android:textStyle="italic"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_header" />
+
+        <!-- Output Selection Question -->
+        <TextView
+            android:id="@+id/tv_target_question"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="เลือกตัวแปรที่คุณต้องการคำนวณหา"
+            android:textColor="#333333"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_formula" />
+
+        <!-- Output Radio Group: n (โมล) หรือ V (ปริมาตร) -->
+        <RadioGroup
+            android:id="@+id/rg_calculation_target"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_target_question">
+
+            <RadioButton
+                android:id="@+id/rb_n"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="n (โมล)" />
+
+            <RadioButton
+                android:id="@+id/rb_V"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="V (ปริมาตร)" />
+        </RadioGroup>
+
+        <!-- Constant Value (22.4 L/mol) - แก้ไขเพิ่ม dm³ -->
+        <TextView
+            android:id="@+id/tv_constant_STP"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="ค่าคงที่: 22.4 L/mol (หรือ dm³/mol) ปริมาตรต่อโมลมาตรฐานที่ STP (0°C, 1 atm)"
+            android:textColor="#3F51B5"
+            android:textSize="14sp"
+            android:textStyle="italic"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/rg_calculation_target" />
+
+        <!-- Input for n (โมล) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_n"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="n: จำนวนโมล (mol)"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_constant_STP">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_n"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Input for V (ปริมาตร) - แก้ไข Hint ให้มีหน่วย L หรือ dm³ อย่างเดียว -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_V"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="V: ปริมาตรก๊าซ (L หรือ dm³)"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/til_n">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_V"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Buttons and Result -->
+        <Button
+            android:id="@+id/btn_clear"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="37dp"
+            android:backgroundTint="@color/blue"
+            android:text="ล้างข้อมูล"
+            android:textColor="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/til_V" />
+
+        <Button
+            android:id="@+id/btn_calculate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="37dp"
+            android:backgroundTint="#00BFA5"
+            android:text="คำนวณ (Calculate)"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btn_clear"
+            app:layout_constraintTop_toBottomOf="@id/til_V" />
+
+        <TextView
+            android:id="@+id/tv_result_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:gravity="center"
+            android:text="ผลลัพธ์จะปรากฏที่นี่"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_calculate" />
+
+        <TextView
+            android:id="@+id/tv_result_value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:paddingBottom="32dp"
+            android:text="0.00 Unit"
+            android:textColor="#D50000"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_result_label" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

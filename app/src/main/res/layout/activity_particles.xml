@@ -1,0 +1,231 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/chembg"
+    tools:context=".ParticlesActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tv_header"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:paddingBottom="8dp"
+            android:text="การคำนวณจำนวนอนุภาค"
+            android:textColor="#004D40"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_formula"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#E0F7FA"
+            android:gravity="center"
+            android:paddingVertical="12dp"
+            android:text="สูตร: n = N / N_A"
+            android:textSize="18sp"
+            android:textStyle="italic"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_header" />
+
+        <TextView
+            android:id="@+id/tv_target_question"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="เลือกตัวแปรที่คุณต้องการคำนวณหา"
+            android:textColor="#333333"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_formula" />
+
+        <RadioGroup
+            android:id="@+id/rg_calculation_target"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_target_question">
+
+            <RadioButton
+                android:id="@+id/rb_n"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="n (โมล)" />
+
+            <RadioButton
+                android:id="@+id/rb_N"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="N (อนุภาค)" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tv_constant_Na"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="N_A: ค่าคงที่อาโวกาโดร = 6.02 x 10^23 อนุภาค/โมล"
+            android:textColor="#3F51B5"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:textStyle="italic"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/rg_calculation_target"/>
+
+        <!-- Input for n (โมล) - ยังคงเป็นช่องเดียวตามปกติ -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_n"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="n: จำนวนโมล (mol)"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_constant_Na">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_n"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ************************ แก้ไข/เพิ่ม: แบ่ง Input N เป็น 3 ส่วน ************************ -->
+
+        <!-- Input N ส่วนที่ 1: สัมประสิทธิ์ (Coefficient) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_N"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="N: สัมประสิทธิ์ (เช่น 1.204)"
+            app:layout_constraintEnd_toStartOf="@id/til_N_exponent_multiplier"
+            app:layout_constraintHorizontal_weight="2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/til_n">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_N"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ส่วนที่ 2: ตัวคูณคงที่ "x 10^" -->
+        <TextView
+            android:id="@+id/til_N_exponent_multiplier"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="4dp"
+            android:text=" x 10^ "
+            android:textSize="16sp"
+            android:textColor="#333333"
+            app:layout_constraintBottom_toBottomOf="@id/til_N"
+            app:layout_constraintEnd_toStartOf="@id/til_N_exponent"
+            app:layout_constraintStart_toEndOf="@id/til_N"
+            app:layout_constraintTop_toTopOf="@id/til_N" />
+
+        <!-- ส่วนที่ 3: เลขยกกำลัง (Exponent) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_N_exponent"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="ยกกำลัง"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/til_N_exponent_multiplier"
+            app:layout_constraintTop_toBottomOf="@id/til_n">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_N_exponent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:inputType="numberSigned" /> <!-- เปลี่ยนเป็น numberSigned เพื่อให้รับเครื่องหมายลบได้ -->
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- *********************************************************************************** -->
+
+        <!-- Buttons and Result -->
+        <Button
+            android:id="@+id/btn_clear"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="37dp"
+            android:backgroundTint="@color/blue"
+            android:text="ล้างข้อมูล"
+            android:textColor="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/til_N" />
+
+        <Button
+            android:id="@+id/btn_calculate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="37dp"
+            android:backgroundTint="#00BFA5"
+            android:text="คำนวณ (Calculate)"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btn_clear"
+            app:layout_constraintTop_toBottomOf="@id/til_N" />
+
+        <TextView
+            android:id="@+id/tv_result_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:gravity="center"
+            android:text="ผลลัพธ์จะปรากฏที่นี่"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_calculate" />
+
+        <TextView
+            android:id="@+id/tv_result_value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:paddingBottom="32dp"
+            android:text="0.00 Unit"
+            android:textColor="#D50000"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_result_label" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
